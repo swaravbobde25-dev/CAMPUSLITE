@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0A0A0F;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.35);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.6);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(24, 20, 40, 0.78) 0%,
+      rgba(14, 12, 24, 0.88) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(192, 132, 252, 0.55);
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.28), 0 12px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .gradient-btn {
+    background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 55%, #C084FC 100%);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .gradient-btn:hover {
+    box-shadow: 0 6px 28px rgba(168, 85, 247, 0.6);
+    filter: brightness(1.06);
+  }
+
+  .gradient-btn:active {
+    transform: scale(0.98);
+  }
+
+  .input-dark {
+    @apply w-full rounded-xl bg-[#12101E]/90 border border-purple-500/25 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/25 transition;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(139, 92, 246, 0.08) 25%,
+      rgba(192, 132, 252, 0.18) 50%,
+      rgba(139, 92, 246, 0.08) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
