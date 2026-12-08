@@ -1,11 +1,20 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import rateLimit from 'express-rate-limit';
 import { body, validationResult } from 'express-validator';
 import User from '../models/User.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many authentication attempts. Please try again later.' },
+});
 
 function signToken(user) {
   return jwt.sign(
@@ -28,6 +37,7 @@ function sanitizeUser(user) {
 
 router.post(
   '/register',
+  authLimiter,
   [
     body('name').trim().isLength({ min: 2 }).withMessage('Name must be at least 2 characters.'),
     body('email').isEmail().normalizeEmail().withMessage('Valid campus email is required.'),
@@ -66,6 +76,7 @@ router.post(
 
 router.post(
   '/login',
+  authLimiter,
   [
     body('email').isEmail().normalizeEmail().withMessage('Valid email is required.'),
     body('password').notEmpty().withMessage('Password is required.'),

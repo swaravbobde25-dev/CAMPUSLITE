@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider, useAuth } from './lib/auth';
@@ -9,9 +9,10 @@ import AuthPage from './pages/AuthPage';
 import StudentDashboard from './pages/StudentDashboard';
 import SubmitComplaintPage from './pages/SubmitComplaintPage';
 import TrackComplaintPage from './pages/TrackComplaintPage';
-import AdminDashboard from './pages/AdminDashboard';
-import AnalyticsPage from './pages/AnalyticsPage';
-import LeaderboardPage from './pages/LeaderboardPage';
+
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage'));
 
 function PageWrapper({ children }) {
   return (
@@ -48,7 +49,14 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0A0A0F] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+        </div>
+      }
+    >
+      <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route
           path="/"
@@ -135,6 +143,7 @@ function AnimatedRoutes() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
+    </Suspense>
   );
 }
 
